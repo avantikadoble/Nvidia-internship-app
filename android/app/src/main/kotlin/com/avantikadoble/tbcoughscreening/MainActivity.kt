@@ -1,4 +1,4 @@
-package com.example.tb_cough_detection_app
+package com.avantikadoble.tbcoughscreening
 
 import io.flutter.embedding.android.FlutterActivity
 

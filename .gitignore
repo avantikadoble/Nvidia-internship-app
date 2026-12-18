@@ -81,3 +81,9 @@ backend/models/*.pt
 
 # Unused duplicate helper file
 backend/database/auth_routes.p
+backend/*.before_tb_api_backup
+backend/*.before_tb_inference
+lib/main_backup_before_tb.dart
+
+# TB screening backup files
+lib/tb/*backup*.dart

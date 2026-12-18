@@ -12,6 +12,9 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'tb/tb_screening_page.dart';
+import 'chatbot_page.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -147,7 +150,7 @@ class _AuthPageState extends State<AuthPage> {
 
     if (isRegistering &&
         (name.isEmpty || age == null || age < 1 || age > 120)) {
-      showMessage('Enter a valid name and age (1–120).');
+      showMessage('Enter a valid name and age (1â€“120).');
       return;
     }
 
@@ -573,7 +576,7 @@ Future<void> pickAudioFile() async {
         patientAge < 1 ||
         patientAge > 120 ||
         patientGender == null) {
-      showMessage('Please enter a valid name, age (1–120) and gender.');
+      showMessage('Please enter a valid name, age (1â€“120) and gender.');
       return;
     }
 
@@ -710,6 +713,20 @@ This result detects cough-like sounds only; it does not diagnose TB.''';
         backgroundColor: Colors.teal,
         actions: [
           IconButton(
+            tooltip: 'TB Screening',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => TBScreeningPage(
+                        accessToken: widget.accessToken,
+                  ),
+                ),
+              );
+            },
+            icon: const Icon(Icons.biotech, color: Colors.white),
+          ),
+          IconButton(
             tooltip: 'Logout',
             onPressed: () async => await widget.onLogout(),
             icon: const Icon(Icons.logout, color: Colors.white),
@@ -768,6 +785,30 @@ This result detects cough-like sounds only; it does not diagnose TB.''';
             const SizedBox(height: 25),
 
             Card(
+  child: ListTile(
+    leading: const CircleAvatar(
+      backgroundColor: Colors.teal,
+      child: Icon(Icons.chat, color: Colors.white),
+    ),
+    title: const Text(
+      'TB Health Assistant',
+      style: TextStyle(fontWeight: FontWeight.bold),
+    ),
+    subtitle: const Text('Chat in English, Hindi or Marathi'),
+    trailing: const Icon(Icons.arrow_forward_ios),
+    onTap: () {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => ChatbotPage(backendUrl: backendUrl),
+        ),
+      );
+    },
+  ),
+),
+
+const SizedBox(height: 12),
+Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
